@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('disposisis', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('surat_masuk_id')->constrained('surat_masuks')->onDelete('cascade');
+            $table->string('penerima_disposisi');
+            $table->text('instruksi')->nullable();
+            $table->string('prioritas')->default('Biasa'); // Sangat Segera, Segera, Biasa
+            $table->string('status')->default('Menunggu');
+            $table->date('tanggal_disposisi')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('disposisis');
+    }
+};
